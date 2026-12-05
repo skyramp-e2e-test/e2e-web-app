@@ -61,6 +61,15 @@ function createApp({ pool, signingSecret }) {
     res.json({ email: req.userEmail });
   });
 
+  app.get('/api/items/count', async (_req, res, next) => {
+    try {
+      const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM items');
+      res.json(rows[0]);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.get('/api/items', async (_req, res, next) => {
     try {
       const { rows } = await pool.query(
