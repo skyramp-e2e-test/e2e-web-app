@@ -61,6 +61,18 @@ function createApp({ pool, signingSecret }) {
     res.json({ email: req.userEmail });
   });
 
+  app.get('/api/items/:id', async (req, res, next) => {
+    try {
+      const id = Number(req.params.id);
+      if (!Number.isInteger(id) || id < 1) return res.status(400).json({ error: 'id must be a positive integer' });
+      const { rows } = await pool.query('SELECT id, name, created_at FROM items WHERE id = $1', [id]);
+      if (rows.length === 0) return res.status(404).json({ error: 'Not found' });
+      res.json(rows[0]);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.get('/api/items', async (_req, res, next) => {
     try {
       const { rows } = await pool.query(
