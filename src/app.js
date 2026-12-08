@@ -86,6 +86,20 @@ function createApp({ pool, signingSecret }) {
     }
   });
 
+  app.patch('/api/items/:id', async (req, res, next) => {
+    try {
+      const name = typeof req.body.name === 'string' ? req.body.name : '';
+      const { rows } = await pool.query(
+        'UPDATE items SET name = $1 WHERE id = $2 RETURNING id, name, created_at',
+        [name, req.params.id]
+      );
+      if (!rows.length) return res.status(404).json({ error: 'Item not found' });
+      res.status(200).json(rows[0]);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 
   // eslint-disable-next-line no-unused-vars
