@@ -10,6 +10,7 @@ A small Node.js (Express) + PostgreSQL web app used as a target for end-to-end t
 | `GET /login` | Login page (form posts to `POST /login`) |
 | `GET /items` | Items page: lists items and lets you add new ones |
 | `GET /api/items` | JSON list of items |
+| `PATCH /api/items/:id` | Rename an item. Body: `{"name": "..."}`. Returns `200` with the updated item; returns `400` if the id does not exist |
 | `POST /api/items` | Create an item. Body: `{"name": "..."}`. Returns `201` with the created item; returns `400` if `name` is missing |
 | `GET /health`, `GET /healthz` | Health checks. Both return `200` |
 
