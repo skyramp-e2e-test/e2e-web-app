@@ -14,6 +14,7 @@
     <form method="post" action="/logout"><button type="submit" data-testid="logout-button">Sign out</button></form>
   </nav>
   <h1>Items</h1>
+  <p id="item-count" data-testid="item-count"></p>
   <p id="user-status" data-testid="user-status"></p>
   <form id="add-item-form" data-testid="add-item-form">
     <label for="item-name">New item</label>
@@ -28,6 +29,7 @@
 
     async function loadItems() {
       const items = await (await fetch('/api/items')).json();
+      document.getElementById('item-count').textContent = items.length === 1 ? '1 item' : `${items.length} items`;
       list.replaceChildren(...items.map((item) => {
         const li = document.createElement('li');
         li.textContent = item.name;
